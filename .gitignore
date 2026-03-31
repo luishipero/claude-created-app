@@ -1,3 +1,8 @@
+# Claude Code
+.claude/
+.claude.7z
+.claude.zip
+
 # Dependencies
 node_modules/
 .pnp

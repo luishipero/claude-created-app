@@ -1,0 +1,231 @@
+/* ============================================================
+   styles/Column.module.css
+   Deep Space Ops — column container, header, cards area.
+   ============================================================ */
+
+/* ---- Column accent by data-column attribute -------------- */
+.column[data-column="todo"]       { --col-accent: var(--todo);       --col-glow: var(--todo-glow); }
+.column[data-column="inprogress"] { --col-accent: var(--inprogress); --col-glow: var(--inprogress-glow); }
+.column[data-column="done"]       { --col-accent: var(--done);       --col-glow: var(--done-glow); }
+
+/* ---- Column Container ------------------------------------ */
+.column {
+  background: var(--surface-column);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--col-accent, rgba(255,255,255,0.15));
+  border-radius: 14px;
+  flex: 1;
+  min-width: 280px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 190px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ---- WIP Exceeded State ---------------------------------- */
+.columnWipWarning {
+  border-color: rgba(248, 113, 113, 0.55);
+  border-top-color: rgba(248, 113, 113, 0.55);
+  box-shadow:
+    0 0 24px rgba(248, 113, 113, 0.08),
+    inset 0 0 32px rgba(248, 113, 113, 0.04);
+  animation: wip-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes wip-pulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(248, 113, 113, 0.06), inset 0 0 20px rgba(248, 113, 113, 0.03); }
+  50%       { box-shadow: 0 0 32px rgba(248, 113, 113, 0.16), inset 0 0 40px rgba(248, 113, 113, 0.07); }
+}
+
+/* ---- Column Header --------------------------------------- */
+.column-header {
+  padding: 14px 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.column-title {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  /* Color applied via inline style from Column.js */
+}
+
+/* ---- WIP Badge ------------------------------------------- */
+.wipBadge {
+  font-size: 0.66rem;
+  font-family: var(--font-mono);
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.wipExceeded {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ---- Card List ------------------------------------------- */
+.card-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+}
+
+.card-list::-webkit-scrollbar {
+  width: 4px;
+}
+.card-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.card-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+/* ---- Empty State ----------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: 40px 12px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.4px;
+}
+
+/* ---- Column Footer --------------------------------------- */
+.column-footer {
+  padding: 8px 10px 11px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+}
+
+.btn-add-card {
+  width: 100%;
+  background-color: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.11);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  letter-spacing: 0.2px;
+}
+
+.btn-add-card:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-secondary);
+}
+
+.btn-add-card:focus-visible {
+  outline: 2px solid rgba(129, 140, 248, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---- Keyboard Shortcut Hint ------------------------------ */
+.kbdHint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 7px;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  letter-spacing: 0.2px;
+  vertical-align: middle;
+}
+
+/* ---- WIP Confirmation Dialog ----------------------------- */
+.wipConfirm {
+  margin: 0 10px 4px;
+  background: rgba(251, 191, 36, 0.07);
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.wipConfirmText {
+  font-size: 0.75rem;
+  font-family: var(--font-body);
+  color: var(--warning);
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+}
+
+.wipConfirmActions {
+  display: flex;
+  gap: 7px;
+}
+
+.wipConfirmProceed {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--warning);
+  transition: background 0.15s ease;
+}
+
+.wipConfirmProceed:hover {
+  background: rgba(251, 191, 36, 0.2);
+}
+
+.wipConfirmCancel {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  transition: background 0.15s ease;
+}
+
+.wipConfirmCancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Responsive ------------------------------------------ */
+@media (max-width: 720px) {
+  .column {
+    max-width: 100%;
+    max-height: none;
+  }
+}

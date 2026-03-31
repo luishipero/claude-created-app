@@ -1,0 +1,76 @@
+/* ============================================================
+   styles/BoardErrorBoundary.module.css
+   Deep Space Ops — error fallback UI.
+   ============================================================ */
+
+.container {
+  padding: 80px 32px;
+  text-align: center;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  background: var(--bg, #070b11);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.heading {
+  font-family: var(--font-display, 'Syne', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary, #e2e8f0);
+  margin-bottom: 10px;
+}
+
+.message {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #94a3b8);
+  margin-bottom: 30px;
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.reloadBtn {
+  background: rgba(129, 140, 248, 0.18);
+  color: var(--accent, #818cf8);
+  border: 1px solid rgba(129, 140, 248, 0.32);
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.reloadBtn:hover {
+  background: rgba(129, 140, 248, 0.28);
+  border-color: rgba(129, 140, 248, 0.52);
+}
+
+.resetBtn {
+  background: transparent;
+  color: var(--text-muted, #475569);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.resetBtn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary, #94a3b8);
+  border-color: rgba(255, 255, 255, 0.16);
+}

@@ -1,0 +1,243 @@
+/* ============================================================
+   styles/Board.module.css
+   Deep Space Ops — toolbar and assignee area.
+   ============================================================ */
+
+/* ---- Toolbar --------------------------------------------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 28px 12px;
+  background: var(--surface-toolbar);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.filterInput {
+  flex: 1;
+  min-width: 180px;
+  max-width: 300px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.filterInput::placeholder {
+  color: var(--text-muted);
+}
+
+.filterInput:focus {
+  border-color: rgba(129, 140, 248, 0.5);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.09);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- Assignee Manager ------------------------------------ */
+.assigneeManager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.assigneeList {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.assigneeChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #fff;
+  cursor: default;
+  user-select: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.assigneeChip:hover {
+  transform: scale(1.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.addAssigneeForm {
+  display: flex;
+  gap: 6px;
+}
+
+.addAssigneeInput {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  width: 128px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.addAssigneeInput::placeholder {
+  color: var(--text-muted);
+}
+
+.addAssigneeInput:focus {
+  border-color: rgba(129, 140, 248, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.addAssigneeBtn {
+  padding: 6px 13px;
+  background: rgba(129, 140, 248, 0.12);
+  color: var(--accent);
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  border-radius: 7px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.addAssigneeBtn:hover {
+  background: rgba(129, 140, 248, 0.22);
+  border-color: rgba(129, 140, 248, 0.48);
+}
+
+/* ---- Workload Bar ---------------------------------------- */
+.workloadBar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 28px 9px;
+  background: var(--surface-workload);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.workloadItem {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.2px;
+}
+
+.workloadAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.55rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ---- Board Health Bar ------------------------------------ */
+.healthBar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 28px 8px;
+  background: var(--surface-health);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.healthBarActive {
+  background: var(--surface-health-active);
+}
+
+.healthLabel {
+  font-size: 0.67rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  margin-right: 4px;
+}
+
+.healthStat {
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.15px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+}
+
+.healthStatOk {
+  color: var(--text-muted);
+  border-color: rgba(255, 255, 255, 0.06);
+  background: transparent;
+}
+
+.healthStatWarn {
+  color: var(--warning);
+  border-color: rgba(251, 191, 36, 0.2);
+  background: rgba(251, 191, 36, 0.06);
+}
+
+.healthStatDanger {
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.22);
+  background: rgba(248, 113, 113, 0.07);
+}
+
+.healthHint {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  margin-left: auto;
+  letter-spacing: 0.3px;
+  opacity: 0.6;
+}
+
+/* ---- Responsive ------------------------------------------ */
+@media (max-width: 720px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 14px 12px;
+    gap: 10px;
+  }
+
+  .filterInput {
+    max-width: 100%;
+  }
+
+  .assigneeManager {
+    margin-left: 0;
+  }
+
+  .workloadBar {
+    padding: 6px 14px 9px;
+    gap: 12px;
+  }
+}
